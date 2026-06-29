@@ -1,0 +1,223 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant void (&:is(.void *));
+
+@theme inline {
+  --font-display: "Press Start 2P", monospace;
+  --font-pixel: "Silkscreen", monospace;
+  --font-mono: "VT323", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-glow: var(--glow);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+
+  --shadow-pixel: 4px 4px 0 var(--ink);
+  --shadow-pixel-lg: 6px 6px 0 var(--ink);
+  --shadow-glow: 0 0 20px var(--glow), 0 0 40px var(--glow);
+}
+
+/* DREAM (light) — soft sunset pinks */
+:root {
+  --background: oklch(0.93 0.05 350);
+  --foreground: oklch(0.25 0.08 320);
+  --surface: oklch(0.96 0.04 350);
+  --surface-2: oklch(0.88 0.07 340);
+  --panel: oklch(0.97 0.03 340);
+  --panel-foreground: oklch(0.25 0.08 320);
+  --border: oklch(0.55 0.18 340);
+  --border-strong: oklch(0.35 0.15 320);
+  --ink: oklch(0.25 0.1 320);
+  --muted: oklch(0.85 0.04 340);
+  --muted-foreground: oklch(0.45 0.08 330);
+
+  --primary: oklch(0.7 0.22 350);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.75 0.18 25);
+  --accent-foreground: oklch(0.25 0.1 320);
+  --glow: oklch(0.78 0.18 350 / 0.6);
+
+  --pink: oklch(0.75 0.2 350);
+  --purple: oklch(0.55 0.22 305);
+  --cyan: oklch(0.8 0.12 220);
+
+  color-scheme: light;
+}
+
+/* VOID (dark) — midnight purple/neon */
+.void {
+  --background: oklch(0.12 0.06 290);
+  --foreground: oklch(0.92 0.06 320);
+  --surface: oklch(0.16 0.08 290);
+  --surface-2: oklch(0.22 0.1 290);
+  --panel: oklch(0.18 0.08 290);
+  --panel-foreground: oklch(0.92 0.06 320);
+  --border: oklch(0.55 0.22 305);
+  --border-strong: oklch(0.75 0.22 310);
+  --ink: oklch(0.06 0.05 290);
+  --muted: oklch(0.22 0.06 290);
+  --muted-foreground: oklch(0.7 0.1 320);
+
+  --primary: oklch(0.65 0.28 305);
+  --primary-foreground: oklch(0.98 0.02 320);
+  --accent: oklch(0.78 0.2 340);
+  --accent-foreground: oklch(0.1 0.05 290);
+  --glow: oklch(0.65 0.3 305 / 0.7);
+
+  --pink: oklch(0.72 0.22 340);
+  --purple: oklch(0.6 0.28 305);
+  --cyan: oklch(0.75 0.18 210);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: var(--color-background); color: var(--color-foreground); }
+  body {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    image-rendering: pixelated;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.02em; }
+  ::selection { background: var(--color-primary); color: var(--color-primary-foreground); }
+}
+
+/* Pixelated scanline overlay */
+@utility scanlines {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 2px,
+      color-mix(in oklab, var(--ink) 15%, transparent) 2px 3px
+    );
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+}
+
+@utility pixel-panel {
+  background: var(--color-panel);
+  color: var(--color-panel-foreground);
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-pixel);
+  border-radius: 0;
+  position: relative;
+}
+
+@utility pixel-panel-lg {
+  background: var(--color-panel);
+  color: var(--color-panel-foreground);
+  border: 4px solid var(--color-border-strong);
+  box-shadow: var(--shadow-pixel-lg);
+  border-radius: 0;
+}
+
+@utility pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+  border-radius: 0;
+  &:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--color-ink); }
+  &:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-ink); }
+}
+
+@utility pixel-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: transparent;
+  color: var(--color-foreground);
+  border: 3px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 120ms;
+  &:hover { background: color-mix(in oklab, var(--color-primary) 25%, transparent); }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 8px var(--color-glow), 0 0 16px var(--color-glow);
+}
+
+@utility starfield {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, var(--color-foreground) 50%, transparent),
+    radial-gradient(1px 1px at 70% 60%, var(--color-foreground) 50%, transparent),
+    radial-gradient(1px 1px at 40% 80%, var(--color-foreground) 50%, transparent),
+    radial-gradient(2px 2px at 85% 20%, var(--color-primary) 50%, transparent),
+    radial-gradient(1px 1px at 15% 70%, var(--color-accent) 50%, transparent);
+  background-size: 200px 200px, 300px 300px, 250px 250px, 400px 400px, 150px 150px;
+  background-repeat: repeat;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@utility float-y { animation: float-y 3s ease-in-out infinite; }
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@utility flicker { animation: flicker 2.5s steps(2) infinite; }
+
+@keyframes blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+@utility blink { animation: blink 1s steps(2) infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@utility shimmer {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-primary) 40%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes scanline-move {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
